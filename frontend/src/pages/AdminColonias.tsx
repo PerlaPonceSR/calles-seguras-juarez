@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ApiError, api } from "../api/client";
 import type { Pagina } from "../api/types";
-import { Aviso, Campo, ErrorBox, Modal, Pagination, Spinner, Vacio, aria, btnPeligro, btnPrimario, btnSecundario, inputCls, tarjeta } from "../components/ui";
+import { theadCls, tbodyCls, thCls, tdCls, trCls, PageHeader, Aviso, Campo, ErrorBox, Modal, Pagination, Spinner, Vacio, aria, btnPeligro, btnPrimario, btnSecundario, inputCls, tarjeta } from "../components/ui";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
 
@@ -118,14 +118,11 @@ export default function AdminColonias() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header>
-        <h1 className="text-headline-lg font-headline-lg">Colonias y sectores</h1>
-        <p className="mt-1 text-on-surface-variant">Primero crea un sector y después sus colonias; aparecen en los formularios y filtros.</p>
-      </header>
+      <PageHeader etiqueta="Mesa operativa" titulo="Colonias y sectores" descripcion="Primero crea un sector y después sus colonias; aparecen en los formularios y filtros." />
       {msg && <Aviso tipo={msg.tipo}>{msg.texto}</Aviso>}
 
       <section className={tarjeta} aria-labelledby="sec-sectores">
-        <h2 id="sec-sectores" className="mb-3 text-headline-sm font-headline-sm">
+        <h2 id="sec-sectores" className="mb-3 font-headline-sm text-headline-sm text-secondary-fixed">
           Sectores
         </h2>
         <form
@@ -150,7 +147,7 @@ export default function AdminColonias() {
           <ul className="mt-4 flex flex-wrap gap-2">
             {sectores.data.length === 0 && <li className="text-on-surface-variant">Todavía no hay sectores.</li>}
             {sectores.data.map((s) => (
-              <li key={s.id} className="flex items-center gap-2 rounded-full border border-outline-variant px-3 py-1">
+              <li key={s.id} className="flex items-center gap-2 rounded-full bg-surface-container-high px-3 py-1.5 shadow-outline">
                 <span className={s.activo ? "" : "line-through opacity-70"}>{s.nombre}</span>
                 <button type="button" className="text-body-sm underline" onClick={() => void alternarSector(s)}>
                   {s.activo ? "Desactivar" : "Reactivar"}
@@ -162,7 +159,7 @@ export default function AdminColonias() {
       </section>
 
       <section className={tarjeta} aria-labelledby="sec-colonias">
-        <h2 id="sec-colonias" className="mb-3 text-headline-sm font-headline-sm">
+        <h2 id="sec-colonias" className="mb-3 font-headline-sm text-headline-sm text-secondary-fixed">
           Colonias
         </h2>
         <form
@@ -222,25 +219,25 @@ export default function AdminColonias() {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-body-md">
                   <caption className="sr-only">Catálogo de colonias</caption>
-                  <thead className="text-on-surface-variant">
+                  <thead className={theadCls}>
                     <tr>
-                      <th scope="col" className="px-2 py-2">Colonia</th>
-                      <th scope="col" className="px-2 py-2">Sector</th>
-                      <th scope="col" className="px-2 py-2">Reportes (activos / total)</th>
-                      <th scope="col" className="px-2 py-2">Estado</th>
-                      <th scope="col" className="px-2 py-2">Acciones</th>
+                      <th scope="col" className={thCls}>Colonia</th>
+                      <th scope="col" className={thCls}>Sector</th>
+                      <th scope="col" className={thCls}>Reportes (activos / total)</th>
+                      <th scope="col" className={thCls}>Estado</th>
+                      <th scope="col" className={thCls}>Acciones</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-outline-variant">
+                  <tbody className={tbodyCls}>
                     {colonias.data.items.map((c) => (
-                      <tr key={c.id}>
-                        <td className="px-2 py-2">{c.nombre}</td>
-                        <td className="px-2 py-2">{c.sector}</td>
-                        <td className="px-2 py-2">
+                      <tr key={c.id} className={trCls}>
+                        <td className={tdCls}>{c.nombre}</td>
+                        <td className={tdCls}>{c.sector}</td>
+                        <td className={tdCls}>
                           {c.reportes_activos} / {c.total_reportes}
                         </td>
-                        <td className="px-2 py-2">{c.activo ? "Activa" : "Desactivada"}</td>
-                        <td className="px-2 py-2">
+                        <td className={tdCls}>{c.activo ? "Activa" : "Desactivada"}</td>
+                        <td className={tdCls}>
                           <div className="flex flex-wrap gap-2">
                             <button
                               type="button"

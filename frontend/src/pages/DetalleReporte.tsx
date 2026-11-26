@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { Detalle } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
-import { Aviso, ErrorBox, Icono, Insignia, Spinner, btnPrimario, btnSecundario, tarjeta } from "../components/ui";
+import { PageHeader, Aviso, ErrorBox, Icono, Insignia, Spinner, btnPrimario, btnSecundario, tarjeta } from "../components/ui";
 import { CARRILES, NIVELES_AGUA, PROFUNDIDADES, TAMANOS, fecha, fechaHora } from "../lib/format";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
@@ -57,24 +57,25 @@ export default function DetalleReporte() {
 
   return (
     <article className="flex flex-col gap-6" aria-labelledby="titulo-reporte">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-body-sm text-on-surface-variant">
-            <Link to="/consultas" className="underline">
+      <PageHeader
+        idTitulo="titulo-reporte"
+        etiqueta="Detalle del reporte"
+        titulo={`${esBache ? (r.tipo_dano_nombre ?? "Bache") : "Encharcamiento"} · ${r.folio}`}
+        descripcion={
+          <>
+            <Link to="/consultas" className="underline transition-colors hover:text-secondary">
               Consultar reportes
             </Link>{" "}
             / {r.folio}
-          </p>
-          <h1 id="titulo-reporte" className="mt-1 flex flex-wrap items-center gap-3 text-headline-lg font-headline-lg">
-            <Icono nombre={esBache ? "report" : "water_drop"} className="text-primary" />
-            {esBache ? (r.tipo_dano_nombre ?? "Bache") : "Encharcamiento"} · {r.folio}
-          </h1>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {r.sin_validar && <span className="rounded-full border border-outline px-3 py-1 text-body-sm">Sin validar</span>}
-          <Insignia estado={r.estado} />
-        </div>
-      </header>
+          </>
+        }
+        acciones={
+          <>
+            {r.sin_validar && <span className="rounded border border-outline/60 px-2.5 py-1 font-label-md text-[12px] text-on-surface-variant">Sin validar</span>}
+            <Insignia estado={r.estado} />
+          </>
+        }
+      />
 
       {r.estado === "Rechazado" && (
         <Aviso tipo="error">
@@ -86,7 +87,7 @@ export default function DetalleReporte() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <section className={`${tarjeta} lg:col-span-2`} aria-labelledby="datos-reporte">
-          <h2 id="datos-reporte" className="mb-4 text-headline-sm font-headline-sm">
+          <h2 id="datos-reporte" className="mb-4 font-headline-sm text-headline-sm text-secondary-fixed">
             Datos del reporte
           </h2>
           <dl className="grid gap-4 sm:grid-cols-2">
@@ -132,7 +133,7 @@ export default function DetalleReporte() {
 
         <aside className="flex flex-col gap-4" aria-label="Acciones">
           <div className={tarjeta}>
-            <h2 className="mb-3 text-headline-sm font-headline-sm">Acciones</h2>
+            <h2 className="mb-3 font-headline-sm text-headline-sm text-secondary-fixed">Acciones</h2>
             {resultado && <div className="mb-3"><Aviso tipo={resultado.tipo}>{resultado.texto}</Aviso></div>}
             <div className="flex flex-col gap-2">
               {r.puede_confirmar && esBache && (
@@ -174,16 +175,16 @@ export default function DetalleReporte() {
       </div>
 
       <section className={tarjeta} aria-labelledby="historia">
-        <h2 id="historia" className="mb-4 text-headline-sm font-headline-sm">
+        <h2 id="historia" className="mb-4 font-headline-sm text-headline-sm text-secondary-fixed">
           Historia del reporte
         </h2>
         {r.historial.length === 0 ? (
           <p className="text-on-surface-variant">Todavía no hay cambios de estado; el reporte está en «{r.estado}».</p>
         ) : (
-          <ol className="flex flex-col gap-4 border-l-2 border-outline-variant pl-5">
+          <ol className="flex flex-col gap-5 border-l-2 border-primary-container/60 pl-5">
             {r.historial.map((h, i) => (
               <li key={`${h.creado_en}-${i}`} className="relative">
-                <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-primary" aria-hidden="true" />
+                <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-secondary shadow-glow" aria-hidden="true" />
                 <p className="flex flex-wrap items-center gap-2 text-body-md">
                   {h.estado_anterior && <Insignia estado={h.estado_anterior} />}
                   {h.estado_anterior && <Icono nombre="arrow_forward" className="text-[16px]" />}

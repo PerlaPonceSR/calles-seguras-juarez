@@ -86,8 +86,10 @@ export default function LocationPicker({ valor, onCambiar, colonias, errores }: 
   const hayPunto = valor.lat !== "" && valor.lng !== "";
 
   return (
-    <fieldset className="flex flex-col gap-4 rounded-xl border border-outline-variant p-4">
-      <legend className="px-2 font-label-md text-label-md">Ubicación</legend>
+    <fieldset className="flex flex-col gap-5 rounded-2xl bg-surface-container-low p-6 shadow-xl">
+      <legend className="flex items-center gap-2 rounded-lg bg-primary-container px-3 py-1 font-headline-sm text-headline-sm font-bold text-on-primary">
+        <Icono nombre="pin_drop" className="text-[18px]" /> Ubicación
+      </legend>
 
       <Campo id="busqueda-direccion" etiqueta="Buscar dirección o cruce" ayuda="Ejemplo: Av. Tecnológico y Av. de las Torres">
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -116,7 +118,7 @@ export default function LocationPicker({ valor, onCambiar, colonias, errores }: 
       {mensaje && <Aviso tipo="info">{mensaje}</Aviso>}
 
       {resultados.length > 0 && (
-        <ul className="divide-y divide-outline-variant rounded-lg border border-outline-variant" aria-label="Resultados de la búsqueda">
+        <ul className="divide-y divide-outline-variant/30 overflow-hidden rounded-xl bg-surface-container-high" aria-label="Resultados de la búsqueda">
           {resultados.map((r) => (
             <li key={`${r.lat}-${r.lng}`}>
               <button
@@ -126,7 +128,7 @@ export default function LocationPicker({ valor, onCambiar, colonias, errores }: 
                   setResultados([]);
                   setMensaje(null);
                 }}
-                className="flex w-full flex-col items-start px-3 py-2 text-left hover:bg-surface-container-high"
+                className="flex w-full flex-col items-start px-4 py-3 text-left transition-colors hover:bg-surface-container-highest"
               >
                 <span className="text-body-md text-on-surface">{r.calle}</span>
                 <span className="text-body-sm text-on-surface-variant">{r.direccion}</span>
@@ -173,8 +175,8 @@ export default function LocationPicker({ valor, onCambiar, colonias, errores }: 
         </Campo>
       </div>
 
-      <details open={!hayPunto} className="rounded-lg bg-surface-container p-3">
-        <summary className="cursor-pointer text-body-md text-on-surface">
+      <details open={!hayPunto} className="rounded-xl bg-surface-container-lowest p-4">
+        <summary className="cursor-pointer font-label-md text-label-md text-secondary">
           {hayPunto ? `Coordenadas: ${valor.lat}, ${valor.lng}` : "Capturar coordenadas a mano"}
         </summary>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">

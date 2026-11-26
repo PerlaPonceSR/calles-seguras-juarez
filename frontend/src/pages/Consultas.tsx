@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import type { Catalogos, Pagina, Reporte } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
 import ReporteCard from "../components/ReporteCard";
-import { ErrorBox, Icono, Pagination, Spinner, Vacio, btnPrimario, btnSecundario, inputCls, Campo } from "../components/ui";
+import { PageHeader, ErrorBox, Icono, Pagination, Spinner, Vacio, btnPrimario, btnSecundario, inputCls, Campo } from "../components/ui";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
 
@@ -36,9 +37,17 @@ const INICIAL: Filtros = {
 export default function Consultas() {
   useDocumentTitle("Consultar reportes");
   const { user } = useAuth();
-  const [borrador, setBorrador] = useState<Filtros>(INICIAL);
-  const [aplicado, setAplicado] = useState<Filtros>(INICIAL);
+  // La búsqueda de la cabecera llega como /consultas?q=...
   const [pagina, setPagina] = useState(1);
+  const [params] = useSearchParams();
+  const qUrl = params.get("q") ?? "";
+  const [borrador, setBorrador] = useState<Filtros>({ ...INICIAL, q: qUrl });
+  const [aplicado, setAplicado] = useState<Filtros>({ ...INICIAL, q: qUrl });
+  useEffect(() => {
+    setBorrador((b) => ({ ...b, q: qUrl }));
+    setAplicado((a) => ({ ...a, q: qUrl }));
+    setPagina(1);
+  }, [qUrl]);
   const personal = user?.rol === "moderador" || user?.rol === "coordinador";
 
   const catalogos = useFetch((signal) => api<Catalogos>("/catalogos", { signal }), []);
@@ -88,13 +97,10 @@ export default function Consultas() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-headline-lg font-headline-lg">Consultar reportes</h1>
-        <p className="mt-1 text-on-surface-variant">Busca por calle o folio y combina los filtros que necesites.</p>
-      </header>
+      <PageHeader etiqueta="Consulta pública" titulo="Consultar reportes" descripcion="Busca por calle o folio y combina los filtros que necesites." />
 
       <form
-        className="grid gap-4 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid gap-4 rounded-2xl bg-surface-container-low p-6 shadow-xl sm:grid-cols-2 lg:grid-cols-4"
         onSubmit={(e) => {
           e.preventDefault();
           aplicar();

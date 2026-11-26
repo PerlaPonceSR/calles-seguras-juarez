@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ApiError, api } from "../api/client";
 import type { Reporte, ResultadoGeo } from "../api/types";
 import ReporteCard from "../components/ReporteCard";
-import { Aviso, Campo, ErrorBox, Icono, Spinner, Vacio, btnPrimario, btnSecundario, inputCls } from "../components/ui";
+import { PageHeader, Aviso, Campo, ErrorBox, Icono, Spinner, Vacio, btnPrimario, btnSecundario, inputCls } from "../components/ui";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
 
@@ -71,13 +71,10 @@ export default function Zona() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-headline-lg font-headline-lg">¿Cómo está mi zona?</h1>
-        <p className="mt-1 text-on-surface-variant">Encharcamientos activos y baches abiertos a 1 km o menos de un punto.</p>
-      </header>
+      <PageHeader etiqueta="Consulta pública" titulo="¿Cómo está mi zona?" descripcion="Encharcamientos activos y baches abiertos a 1 km o menos de un punto." />
 
       <form
-        className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:flex-row sm:items-end"
+        className="flex flex-col gap-3 rounded-2xl bg-surface-container-low p-6 shadow-xl sm:flex-row sm:items-end"
         onSubmit={(e) => {
           e.preventDefault();
           void buscar();
@@ -108,10 +105,10 @@ export default function Zona() {
       {candidatos.length > 0 && (
         <section aria-label="¿Cuál de estas direcciones?">
           <p className="mb-2 text-on-surface-variant">Encontramos varias coincidencias, elige una:</p>
-          <ul className="divide-y divide-outline-variant rounded-lg border border-outline-variant">
+          <ul className="divide-y divide-outline-variant/30 overflow-hidden rounded-xl bg-tertiary-container shadow-card">
             {candidatos.map((c) => (
               <li key={`${c.lat}-${c.lng}`}>
-                <button type="button" onClick={() => elegir(c)} className="w-full px-4 py-3 text-left hover:bg-surface-container-high">
+                <button type="button" onClick={() => elegir(c)} className="w-full px-4 py-3 text-left transition-colors hover:bg-surface-container-high">
                   <span className="block text-body-md">{c.calle}</span>
                   <span className="block text-body-sm text-on-surface-variant">{c.direccion}</span>
                 </button>

@@ -16,11 +16,11 @@ export default function ProtectedRoute({ roles, children }: { roles?: Rol[]; chi
         <span className="material-symbols-outlined text-[48px] text-error" aria-hidden="true">
           lock
         </span>
-        <h1 id="sin-permiso" className="mt-3 text-headline-md font-headline-md">
+        <h1 id="sin-permiso" className="mt-3 font-headline-md text-headline-md text-secondary-fixed">
           No tienes permiso para ver esta pantalla
         </h1>
         <p className="mt-2 text-on-surface-variant">Tu rol actual no incluye esta función.</p>
-        <Link to="/" className="mt-6 inline-block rounded-lg bg-primary-container px-5 py-2 font-label-md text-on-primary">
+        <Link to="/" className="mt-6 inline-block rounded-xl bg-primary-container px-5 py-3 font-label-md text-label-md text-on-primary shadow-glow transition-all hover:bg-primary-container/85 active:scale-95">
           Volver al inicio
         </Link>
       </section>

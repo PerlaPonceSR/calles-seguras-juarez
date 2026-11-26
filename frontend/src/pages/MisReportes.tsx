@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { Pagina, Reporte } from "../api/types";
 import { Radios } from "../components/Formulario";
-import { Aviso, Campo, ErrorBox, Icono, Insignia, Modal, Pagination, Spinner, Vacio, aria, btnPeligro, btnPrimario, btnSecundario, inputCls } from "../components/ui";
+import { tablaWrapCls, theadCls, tbodyCls, thCls, tdCls, trCls, PageHeader, Aviso, Campo, ErrorBox, Icono, Insignia, Modal, Pagination, Spinner, Vacio, aria, btnPeligro, btnPrimario, btnSecundario, inputCls } from "../components/ui";
 import { CARRILES, NIVELES_AGUA, PROFUNDIDADES, TAMANOS, fecha } from "../lib/format";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
@@ -141,20 +141,21 @@ export default function MisReportes() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-headline-lg font-headline-lg">Mis reportes</h1>
-          <p className="mt-1 text-on-surface-variant">Puedes corregir o eliminar un reporte mientras no se revise.</p>
-        </div>
-        <div className="flex gap-2">
-          <Link to="/reportar/bache" className={btnPrimario}>
-            <Icono nombre="add" /> Bache
-          </Link>
-          <Link to="/reportar/encharcamiento" className={btnSecundario}>
-            <Icono nombre="add" /> Encharcamiento
-          </Link>
-        </div>
-      </header>
+      <PageHeader
+        etiqueta="Vigilancia cívica"
+        titulo="Mis reportes"
+        descripcion="Puedes corregir o eliminar un reporte mientras no se revise."
+        acciones={
+          <>
+            <Link to="/reportar/bache" className={btnPrimario}>
+              <Icono nombre="add" /> Bache
+            </Link>
+            <Link to="/reportar/encharcamiento" className={btnSecundario}>
+              <Icono nombre="add" /> Encharcamiento
+            </Link>
+          </>
+        }
+      />
 
       {msg && <Aviso tipo={msg.tipo}>{msg.texto}</Aviso>}
       {cargando && <Spinner texto="Cargando tus reportes…" />}
@@ -169,35 +170,35 @@ export default function MisReportes() {
           </Vacio>
         ) : (
           <>
-            <div className="overflow-x-auto rounded-xl border border-outline-variant">
+            <div className={tablaWrapCls}>
               <table className="w-full min-w-[640px] text-left text-body-md">
                 <caption className="sr-only">Lista de mis reportes</caption>
-                <thead className="bg-surface-container text-on-surface-variant">
+                <thead className={theadCls}>
                   <tr>
-                    <th scope="col" className="px-4 py-3">Folio</th>
-                    <th scope="col" className="px-4 py-3">Tipo</th>
-                    <th scope="col" className="px-4 py-3">Colonia</th>
-                    <th scope="col" className="px-4 py-3">Fecha</th>
-                    <th scope="col" className="px-4 py-3">Estado</th>
-                    <th scope="col" className="px-4 py-3">Acciones</th>
+                    <th scope="col" className={thCls}>Folio</th>
+                    <th scope="col" className={thCls}>Tipo</th>
+                    <th scope="col" className={thCls}>Colonia</th>
+                    <th scope="col" className={thCls}>Fecha</th>
+                    <th scope="col" className={thCls}>Estado</th>
+                    <th scope="col" className={thCls}>Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-outline-variant">
+                <tbody className={tbodyCls}>
                   {data.items.map((r) => (
-                    <tr key={r.folio}>
-                      <td className="px-4 py-3 font-semibold">
+                    <tr key={r.folio} className={trCls}>
+                      <td className={`${tdCls} font-mono font-bold text-secondary`}>
                         <Link to={`/reporte/${r.folio}`} className="underline">
                           {r.folio}
                         </Link>
                       </td>
-                      <td className="px-4 py-3">{r.categoria === "bache" ? (r.tipo_dano_nombre ?? "Bache") : "Encharcamiento"}</td>
-                      <td className="px-4 py-3">{r.colonia ?? "—"}</td>
-                      <td className="px-4 py-3">{fecha(r.creado_en)}</td>
-                      <td className="px-4 py-3">
+                      <td className={tdCls}>{r.categoria === "bache" ? (r.tipo_dano_nombre ?? "Bache") : "Encharcamiento"}</td>
+                      <td className={tdCls}>{r.colonia ?? "—"}</td>
+                      <td className={tdCls}>{fecha(r.creado_en)}</td>
+                      <td className={tdCls}>
                         <Insignia estado={r.estado} />
                         {r.estado === "Rechazado" && r.motivo_rechazo && <p className="mt-1 text-body-sm text-on-surface-variant">Motivo: {r.motivo_rechazo}</p>}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className={tdCls}>
                         {editable(r) ? (
                           <div className="flex flex-wrap gap-2">
                             <button type="button" className={btnSecundario} onClick={() => setEditando(r)}>

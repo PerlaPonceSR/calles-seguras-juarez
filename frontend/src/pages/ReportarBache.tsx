@@ -3,7 +3,7 @@ import { ApiError, api } from "../api/client";
 import type { Catalogos, Reporte } from "../api/types";
 import { DuplicadosPanel, ExitoReporte, Radios, ubicacionANumeros } from "../components/Formulario";
 import LocationPicker, { UBICACION_VACIA, type Ubicacion } from "../components/LocationPicker";
-import { Aviso, Campo, ErrorBox, Spinner, aria, btnPrimario, inputCls } from "../components/ui";
+import { PageHeader, Aviso, Campo, ErrorBox, Spinner, aria, btnPrimario, inputCls } from "../components/ui";
 import { CARRILES, PROFUNDIDADES, TAMANOS } from "../lib/format";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
@@ -106,10 +106,7 @@ export default function ReportarBache() {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <header>
-        <h1 className="text-headline-lg font-headline-lg">Reportar un bache</h1>
-        <p className="mt-1 text-on-surface-variant">Te toma menos de dos minutos. Los campos con * son obligatorios.</p>
-      </header>
+      <PageHeader etiqueta="Vigilancia cívica" titulo="Reportar un bache" descripcion="Te toma menos de dos minutos. Los campos con * son obligatorios." />
 
       {duplicados.length > 0 ? (
         <DuplicadosPanel duplicados={duplicados} enviando={enviando} onForzar={() => void enviar(true)} onCancelar={() => setDuplicados([])} />

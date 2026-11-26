@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ApiError, api } from "../api/client";
 import type { Pagina, Rol, Usuario } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
-import { Aviso, Campo, ErrorBox, Pagination, Spinner, Vacio, aria, btnPrimario, btnSecundario, inputCls, tarjeta } from "../components/ui";
+import { theadCls, tbodyCls, thCls, tdCls, trCls, PageHeader, Aviso, Campo, ErrorBox, Pagination, Spinner, Vacio, aria, btnPrimario, btnSecundario, inputCls, tarjeta } from "../components/ui";
 import { ROLES, fecha } from "../lib/format";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
@@ -63,14 +63,11 @@ export default function AdminUsuarios() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header>
-        <h1 className="text-headline-lg font-headline-lg">Usuarios y roles</h1>
-        <p className="mt-1 text-on-surface-variant">Las contraseñas nunca se muestran; cada persona tiene un solo rol.</p>
-      </header>
+      <PageHeader etiqueta="Mesa operativa" titulo="Usuarios y roles" descripcion="Las contraseñas nunca se muestran; cada persona tiene un solo rol." />
       {msg && <Aviso tipo={msg.tipo}>{msg.texto}</Aviso>}
 
       <section className={tarjeta} aria-labelledby="crear-usuario">
-        <h2 id="crear-usuario" className="mb-3 text-headline-sm font-headline-sm">
+        <h2 id="crear-usuario" className="mb-3 font-headline-sm text-headline-sm text-secondary-fixed">
           Crear cuenta con rol
         </h2>
         <form
@@ -108,7 +105,7 @@ export default function AdminUsuarios() {
       </section>
 
       <section className={tarjeta} aria-labelledby="lista-usuarios">
-        <h2 id="lista-usuarios" className="mb-3 text-headline-sm font-headline-sm">
+        <h2 id="lista-usuarios" className="mb-3 font-headline-sm text-headline-sm text-secondary-fixed">
           Cuentas
         </h2>
         <form
@@ -150,28 +147,28 @@ export default function AdminUsuarios() {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[720px] text-left text-body-md">
                   <caption className="sr-only">Cuentas de usuario</caption>
-                  <thead className="text-on-surface-variant">
+                  <thead className={theadCls}>
                     <tr>
-                      <th scope="col" className="px-2 py-2">Nombre</th>
-                      <th scope="col" className="px-2 py-2">Correo</th>
-                      <th scope="col" className="px-2 py-2">Alta</th>
-                      <th scope="col" className="px-2 py-2">Rol</th>
-                      <th scope="col" className="px-2 py-2">Estado</th>
-                      <th scope="col" className="px-2 py-2">Acciones</th>
+                      <th scope="col" className={thCls}>Nombre</th>
+                      <th scope="col" className={thCls}>Correo</th>
+                      <th scope="col" className={thCls}>Alta</th>
+                      <th scope="col" className={thCls}>Rol</th>
+                      <th scope="col" className={thCls}>Estado</th>
+                      <th scope="col" className={thCls}>Acciones</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-outline-variant">
+                  <tbody className={tbodyCls}>
                     {lista.data.items.map((u) => {
                       const elegido = cambios[u.id] ?? u.rol;
                       return (
-                        <tr key={u.id}>
-                          <td className="px-2 py-2">
+                        <tr key={u.id} className={trCls}>
+                          <td className={tdCls}>
                             {u.nombre}
                             {yo?.id === u.id && <span className="ml-1 text-body-sm text-on-surface-variant">(tú)</span>}
                           </td>
-                          <td className="px-2 py-2">{u.correo}</td>
-                          <td className="px-2 py-2">{fecha(u.creado_en)}</td>
-                          <td className="px-2 py-2">
+                          <td className={tdCls}>{u.correo}</td>
+                          <td className={tdCls}>{fecha(u.creado_en)}</td>
+                          <td className={tdCls}>
                             <label className="sr-only" htmlFor={`rol-${u.id}`}>
                               Rol de {u.nombre}
                             </label>
@@ -183,8 +180,8 @@ export default function AdminUsuarios() {
                               ))}
                             </select>
                           </td>
-                          <td className="px-2 py-2">{u.activo ? "Activa" : "Suspendida"}</td>
-                          <td className="px-2 py-2">
+                          <td className={tdCls}>{u.activo ? "Activa" : "Suspendida"}</td>
+                          <td className={tdCls}>
                             <div className="flex flex-wrap gap-2">
                               <button type="button" className={btnPrimario} disabled={elegido === u.rol} onClick={() => void actualizar(u, { rol: elegido }, `Rol de ${u.nombre} actualizado.`)}>
                                 Guardar rol

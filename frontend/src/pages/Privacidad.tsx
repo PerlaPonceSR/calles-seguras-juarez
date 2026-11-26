@@ -3,8 +3,8 @@ import { useDocumentTitle } from "../lib/useDocumentTitle";
 export default function Privacidad() {
   useDocumentTitle("Aviso de privacidad");
   return (
-    <article className="mx-auto max-w-3xl">
-      <h1 className="text-headline-lg font-headline-lg">Aviso de privacidad</h1>
+    <article className="mx-auto max-w-3xl rounded-2xl bg-surface-container-low p-6 shadow-xl sm:p-10">
+      <h1 className="font-headline-xl text-headline-xl-mobile tracking-tight text-secondary-fixed sm:text-headline-xl">Aviso de privacidad</h1>
       <p className="mt-2 text-on-surface-variant">
         Conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (México).
         Documento de demostración de un proyecto académico (Asociación Civil «Calles Seguras Juárez», organización ficticia).

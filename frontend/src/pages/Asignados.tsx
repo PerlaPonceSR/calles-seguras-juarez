@@ -3,7 +3,7 @@ import { useState } from "react";
 import { api } from "../api/client";
 import type { Pagina, Reporte } from "../api/types";
 import ReporteCard from "../components/ReporteCard";
-import { ErrorBox, Icono, Pagination, Spinner, Vacio, btnSecundario } from "../components/ui";
+import { PageHeader, ErrorBox, Icono, Pagination, Spinner, Vacio, btnSecundario } from "../components/ui";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
 
@@ -14,10 +14,7 @@ export default function Asignados() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-headline-lg font-headline-lg">Baches asignados a mis cuadrillas</h1>
-        <p className="mt-1 text-on-surface-variant">Solo ves los baches de las cuadrillas que tienes asignadas.</p>
-      </header>
+      <PageHeader etiqueta="Enlace municipal" titulo="Baches asignados a mis cuadrillas" descripcion="Solo ves los baches de las cuadrillas que tienes asignadas." />
       {cargando && <Spinner />}
       {error && <ErrorBox mensaje={error} onReintentar={recargar} />}
       {data &&

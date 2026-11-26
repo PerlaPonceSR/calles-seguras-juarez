@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ApiError, api } from "../api/client";
 import type { Pagina, Usuario } from "../api/types";
-import { Aviso, Campo, ErrorBox, Spinner, Vacio, aria, btnPeligro, btnPrimario, inputCls, tarjeta } from "../components/ui";
+import { PageHeader, Aviso, Campo, ErrorBox, Spinner, Vacio, aria, btnPeligro, btnPrimario, inputCls, tarjeta } from "../components/ui";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
 
@@ -49,10 +49,7 @@ export default function AdminCuadrillas() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-headline-lg font-headline-lg">Cuadrillas</h1>
-        <p className="mt-1 text-on-surface-variant">Grupos que reparan baches. Un bache validado se programa asignándole cuadrilla y fecha.</p>
-      </header>
+      <PageHeader etiqueta="Mesa operativa" titulo="Cuadrillas" descripcion="Grupos que reparan baches. Un bache validado se programa asignándole cuadrilla y fecha." />
       {msg && <Aviso tipo={msg.tipo}>{msg.texto}</Aviso>}
 
       <form

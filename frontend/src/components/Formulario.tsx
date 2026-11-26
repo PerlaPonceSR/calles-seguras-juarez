@@ -25,7 +25,7 @@ export function Radios({
 }) {
   return (
     <fieldset className="flex flex-col gap-2" aria-describedby={error ? `${nombre}-error` : undefined}>
-      <legend className="font-label-md text-label-md">
+      <legend className="mb-1 font-label-md text-label-md text-on-surface">
         {legend}
         {requerido && (
           <span aria-hidden="true" className="text-error">
@@ -38,11 +38,11 @@ export function Radios({
         {opciones.map((o) => (
           <label
             key={o.valor}
-            className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-body-md ${
-              valor === o.valor ? "border-primary bg-surface-container-highest" : "border-outline-variant"
+            className={`flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2.5 text-body-md transition-all hover:bg-surface-container-highest ${
+              valor === o.valor ? "bg-surface-container-highest text-secondary-fixed ring-1 ring-secondary shadow-glow" : "bg-surface-container-high text-on-surface"
             }`}
           >
-            <input type="radio" name={nombre} value={o.valor} checked={valor === o.valor} onChange={() => onCambiar(o.valor)} className="h-4 w-4" />
+            <input type="radio" name={nombre} value={o.valor} checked={valor === o.valor} onChange={() => onCambiar(o.valor)} className="h-4 w-4 accent-[#a3cddc]" />
             {o.etiqueta}
           </label>
         ))}
@@ -87,8 +87,8 @@ export function DuplicadosPanel({
   };
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-primary bg-surface-container p-4" aria-labelledby="titulo-duplicados">
-      <h2 id="titulo-duplicados" className="text-headline-sm font-headline-sm">
+    <section className="flex flex-col gap-4 rounded-2xl bg-surface-container-low p-6 shadow-xl ring-1 ring-secondary" aria-labelledby="titulo-duplicados">
+      <h2 id="titulo-duplicados" className="font-headline-md text-headline-md text-secondary-fixed">
         Ya existe un reporte muy cerca de ese punto
       </h2>
       <p className="text-on-surface-variant">Si es el mismo daño, confírmalo en lugar de crear uno nuevo; así las cifras son reales.</p>
@@ -120,9 +120,9 @@ export function DuplicadosPanel({
 export function ExitoReporte({ r, onOtro }: { r: Reporte; onOtro: () => void }) {
   return (
     <section className="mx-auto flex max-w-xl flex-col gap-4 text-center" aria-live="polite">
-      <Icono nombre="check_circle" className="text-[56px] text-secondary" />
-      <h1 className="text-headline-lg font-headline-lg">¡Reporte recibido!</h1>
-      <p className="text-numeric-metric font-numeric-metric text-primary">{r.folio}</p>
+      <Icono nombre="check_circle" className="text-[56px] text-secondary drop-shadow-[0_0_12px_rgba(163,205,220,0.5)]" />
+      <h1 className="font-headline-xl text-headline-xl-mobile text-secondary-fixed sm:text-headline-xl">¡Reporte recibido!</h1>
+      <p className="font-mono text-numeric-metric font-bold tracking-wide text-secondary">{r.folio}</p>
       <p className="text-on-surface-variant">
         Registrado el {fechaHora(r.creado_en)} (hora de Juárez) con estado <strong className="text-on-surface">{r.estado}</strong>.
       </p>

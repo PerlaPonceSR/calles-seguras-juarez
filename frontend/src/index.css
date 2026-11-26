@@ -7,12 +7,19 @@
   body {
     margin: 0;
     padding: 0;
+    max-width: 100%;
     background-color: #0e1416;
     color: #dee3e5;
     font-family: "Manrope", system-ui, sans-serif;
   }
   body {
     min-height: 100dvh;
+    overscroll-behavior: none;
+  }
+  /* Diseño: selección de texto con el color primario */
+  ::selection {
+    background-color: #7aa2ab;
+    color: #07363d;
   }
   :focus-visible {
     outline: 2px solid #a5cdd7;
@@ -23,9 +30,39 @@
   h3 {
     font-family: "Playfair Display", Georgia, serif;
   }
+  /* Barras de desplazamiento discretas y oscuras (se mantienen visibles por accesibilidad) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #303638 transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #303638;
+    border-radius: 9999px;
+  }
 }
 
 .material-symbols-outlined {
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
   user-select: none;
+}
+
+/* Textura cartográfica de puntos del héroe (inicio.html) */
+.textura-puntos {
+  background-image: radial-gradient(#a3cddc 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

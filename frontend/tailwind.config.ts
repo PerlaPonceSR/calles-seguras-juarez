@@ -54,6 +54,14 @@ const config: Config = {
         outline: "#869397",
         background: "#0e1416"
       },
+      boxShadow: {
+        // tarjetas con borde luminoso (inicio.html del diseño)
+        card: "0 12px 32px -4px rgba(0,0,0,0.7), 0 0 0 1px rgba(163,205,220,0.25)",
+        "card-hover": "0 16px 36px -4px rgba(0,0,0,0.8), 0 0 0 1px rgba(163,205,220,0.45)",
+        glow: "0 0 15px rgba(163,205,220,0.25)",
+        "glow-strong": "0 0 20px rgba(122,162,171,0.45)",
+        outline: "0 0 0 1px rgba(163,205,220,0.3)",
+      },
       borderRadius: {
         DEFAULT: "0.25rem",
         lg: "0.5rem",
@@ -74,6 +82,8 @@ const config: Config = {
         "space-lg": "1.5rem"
       },
       fontFamily: {
+        jakarta: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+        inter: ["Inter", "system-ui", "sans-serif"],
         "headline-xl": ["Playfair Display"],
         "body-md": ["Manrope"],
         "label-gold-tag": ["Manrope"],

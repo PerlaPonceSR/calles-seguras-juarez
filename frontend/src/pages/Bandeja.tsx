@@ -4,7 +4,7 @@ import { ApiError, api } from "../api/client";
 import type { Catalogos, Pagina, Reporte } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
 import ReporteCard from "../components/ReporteCard";
-import { Aviso, Campo, ErrorBox, Icono, Modal, Pagination, Spinner, Vacio, aria, btnPeligro, btnPrimario, btnSecundario, inputCls } from "../components/ui";
+import { PageHeader, Aviso, Campo, ErrorBox, Icono, Modal, Pagination, Spinner, Vacio, aria, btnPeligro, btnPrimario, btnSecundario, inputCls } from "../components/ui";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
 
@@ -32,14 +32,11 @@ export default function Bandeja() {
   );
 
   const pestana = (activa: boolean) =>
-    `rounded-lg px-4 py-2 font-label-md text-label-md ${activa ? "bg-primary-container text-on-primary" : "bg-surface-container text-on-surface-variant hover:text-on-surface"}`;
+    `rounded-xl px-4 py-2.5 font-label-md text-label-md transition-all active:scale-95 ${activa ? "bg-primary-container text-on-primary shadow-glow" : "bg-surface-container-high text-on-surface-variant hover:text-on-surface"}`;
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-headline-lg font-headline-lg">Bandeja de moderación</h1>
-        <p className="mt-1 text-on-surface-variant">Del reporte más antiguo al más reciente.</p>
-      </header>
+      <PageHeader etiqueta="Mesa operativa" titulo="Bandeja de moderación" descripcion="Del reporte más antiguo al más reciente." />
 
       {!esModerador && <Aviso tipo="info">Como coordinador puedes consultar la bandeja; validar y rechazar corresponde a los moderadores.</Aviso>}
       {msg && <Aviso tipo="exito">{msg}</Aviso>}

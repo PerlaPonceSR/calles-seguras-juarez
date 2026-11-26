@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { Catalogos, Detalle } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
-import { Aviso, Campo, ErrorBox, Insignia, Spinner, aria, btnPrimario, btnSecundario, inputCls, tarjeta } from "../components/ui";
+import { PageHeader, Aviso, Campo, ErrorBox, Insignia, Spinner, aria, btnPrimario, btnSecundario, inputCls, tarjeta } from "../components/ui";
 import { fecha } from "../lib/format";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useFetch } from "../lib/useFetch";
@@ -84,15 +84,18 @@ export default function Gestion() {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
-      <header>
-        <p className="text-body-sm text-on-surface-variant">
-          <Link to={`/reporte/${r.folio}`} className="underline">
-            {r.folio}
-          </Link>{" "}
-          / Gestionar estado
-        </p>
-        <h1 className="mt-1 text-headline-lg font-headline-lg">Registrar avance</h1>
-      </header>
+      <PageHeader
+        etiqueta="Mesa operativa"
+        titulo="Registrar avance"
+        descripcion={
+          <>
+            <Link to={`/reporte/${r.folio}`} className="underline transition-colors hover:text-secondary">
+              {r.folio}
+            </Link>{" "}
+            / Gestionar estado
+          </>
+        }
+      />
 
       <section className={tarjeta}>
         <p className="text-body-lg">{r.calle}</p>
